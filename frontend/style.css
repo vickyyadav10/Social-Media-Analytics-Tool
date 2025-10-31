@@ -1,0 +1,337 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f7f9fc;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==== HEADER ==== */
+header {
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  color: white;
+  padding: 10px 20px; /* thinner header */
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* ==== MAIN LAYOUT ==== */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dashboard-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.search-analytics-section,
+.posts-display-section {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  flex: 1;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+}
+
+@media (min-width: 768px) {
+  .search-analytics-section,
+  .posts-display-section {
+    flex-basis: calc(50% - 10px);
+  }
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+/* ==== SEARCH BOX ==== */
+.search-box {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.search-box h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: #495057;
+}
+
+.search-form {
+  display: flex;
+  gap: 12px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.2s;
+}
+
+.search-form input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.search-form button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.search-form button:hover {
+  background: #0056b3;
+}
+
+/* ==== ANALYTICS SUMMARY ==== */
+.analytics-summary {
+  background-color: #f8f9fa;
+  padding: 16px;
+  border-radius: 10px;
+  margin-top: auto;
+}
+
+.analytics-summary h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: #495057;
+}
+
+.analytics-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  font-size: 12px;
+  color: #495057;
+  text-align: center;
+}
+
+.card span {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #007bff;
+  margin-top: 4px;
+}
+
+.platform-summary {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+}
+
+.platform-summary h4 {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #495057;
+}
+
+.platform-summary ul {
+  list-style: none;
+}
+
+.platform-summary li {
+  background: #e9ecef;
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #495057;
+}
+
+/* ==== SENTIMENT PIE CHART ==== */
+.sentiment-chart {
+  background: white;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.sentiment-chart h4 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.sentiment-chart canvas {
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+/* ==== POSTS SECTION ==== */
+.posts-container {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.posts-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.posts-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.posts-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+}
+
+.posts-container::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+.post-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #007bff;
+}
+
+.post-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: #212529;
+}
+
+.post-card .platform {
+  color: #6c757d;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.post-card .content {
+  color: #495057;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.post-card .stats {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: #6c757d;
+  margin-bottom: 10px;
+}
+
+.sentiment {
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  font-size: 13px;
+}
+
+.sentiment.positive {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.sentiment.negative {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.sentiment.neutral {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+/* ==== FOOTER ==== */
+footer {
+  text-align: center;
+  padding: 16px;
+  background-color: #f1f3f5;
+  font-size: 14px;
+  color: #6c757d;
+  margin-top: auto;
+}
+
+.empty-state {
+  text-align: center;
+  color: #6c757d;
+  padding: 40px 20px;
+  font-size: 15px;
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 767px) {
+  header h1 {
+    font-size: 1.25rem;
+  }
+
+  main {
+    padding: 16px;
+  }
+
+  .search-analytics-section,
+  .posts-display-section {
+    height: auto;
+    min-height: 400px;
+  }
+
+  .analytics-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sentiment-chart canvas {
+    max-width: 200px;
+  }
+}

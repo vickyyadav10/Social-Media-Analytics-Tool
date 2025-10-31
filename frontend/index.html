@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Analytics Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🌐 Social Media Analytics Dashboard</h1>
+  </header>
+
+  <main>
+    <div>
+    <div class="dashboard-container">
+      <!-- Left Section: Search & Analytics -->
+      <section class="search-analytics-section">
+        <h2 class="section-title">Search & Analytics</h2>
+        
+        <!-- 🔍 Search Section -->
+        <div class="search-box">
+          <h3>🔍 Search Reddit Posts</h3>
+          <form class="search-form" id="searchForm">
+            <input type="text" id="searchTopic" placeholder="Enter topic or hashtag (e.g., AI, Tech, Football)" required />
+            <button type="submit">Search</button>
+          </form>
+        </div>
+
+        <!-- 📊 Analytics Summary -->
+        <div class="analytics-summary">
+          <h3>📊 Analytics Summary</h3>
+          <div class="analytics-cards" id="analyticsContainer">
+            <div class="card">Total Posts<span id="totalPosts">0</span></div>
+            <div class="card">Total Likes<span id="totalLikes">0</span></div>
+            <div class="card">Total Shares<span id="totalShares">0</span></div>
+            <div class="card">Avg Likes<span id="avgLikes">0</span></div>
+            <div class="card">Avg Shares<span id="avgShares">0</span></div>
+          </div>
+
+          <div class="platform-summary">
+            <h4>Posts per Platform</h4>
+            <ul id="platformList">
+              <li>No data yet</li>
+            </ul>
+          </div>
+          
+      </section>
+
+      <!-- Right Section: Posts Display -->
+      <section class="posts-display-section">
+        <h2 class="section-title">Posts Display</h2>
+        <div class="posts-container" id="postsContainer">
+          <div class="empty-state">All posts will be displayed here</div>
+        </div>
+      </section>
+    </div>
+
+    </div> <div class="sentiment-chart">
+          <h4>🧠 Sentiment Distribution</h4>
+          <canvas id="sentimentPieChart"></canvas>
+        </div>
+  </main>
+ 
+  <footer>
+    <p>© 2025 Social Media Analytics | Built with hardwork by Vicky</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
